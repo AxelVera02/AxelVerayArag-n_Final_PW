@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima en Tiempo Real</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🌍 APIs Hub</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="clima.html" class="active">Clima</a></li>
+                <li><a href="pokemon.html">Pokémon</a></li>
+                <li><a href="paises.html">Países</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">🌡️ Clima en Tiempo Real</h1>
+            <p class="page-description">Consulta el clima de cualquier ciudad del mundo usando OpenWeather API</p>
+
+            <div class="api-section clima-section">
+                <form id="formulario-clima" class="form-container search-form">
+                    <div class="form-group">
+                        <label for="ciudad-input">Buscar Ciudad:</label>
+                        <div class="search-group">
+                            <input 
+                                type="text" 
+                                id="ciudad-input" 
+                                placeholder="Ej: Madrid, Barcelona, Nueva York..." 
+                                required
+                            >
+                            <button type="submit" class="btn btn-primary">
+                                🔍 Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- INDICADOR DE CARGA -->
+                <div id="indicador-carga" class="indicador-carga oculto">
+                    <div class="spinner"></div>
+                    <p>Cargando datos del clima...</p>
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+
+                <!-- RESULTADOS DEL CLIMA -->
+                <div id="resultados-clima" class="resultados-clima oculto">
+                    <div class="clima-result-card">
+                        <div class="clima-header">
+                            <h2 id="nombre-ciudad" class="nombre-ciudad"></h2>
+                            <div class="tiempo-info">
+                                <div class="info-item">
+                                    <span class="label">Tu Hora</span>
+                                    <p id="hora-local" class="hora-local"></p>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Hora Local</span>
+                                    <p id="hora-ciudad" class="hora-ciudad"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clima-main">
+                            <div id="icono-clima" class="icono-clima"></div>
+                            <div class="temperatura-display">
+                                <span id="temperatura" class="temperatura"></span>
+                                <span class="unidad">°C</span>
+                            </div>
+                        </div>
+
+                        <p id="descripcion-clima" class="descripcion-clima"></p>
+
+                        <div class="clima-detalles">
+                            <div class="detalle-item">
+                                <span class="detalle-label">Humedad</span>
+                                <span id="humedad-detalle" class="detalle-valor">-</span>
+                            </div>
+                            <div class="detalle-item">
+                                <span class="detalle-label">Sensación</span>
+                                <span id="sensacion-detalle" class="detalle-valor">-</span>
+                            </div>
+                            <div class="detalle-item">
+                                <span class="detalle-label">Viento</span>
+                                <span id="viento-detalle" class="detalle-valor">-</span>
+                            </div>
+                            <div class="detalle-item">
+                                <span class="detalle-label">Presión</span>
+                                <span id="presion-detalle" class="detalle-valor">-</span>
+                            </div>
+                            <div class="detalle-item">
+                                <span class="detalle-label">Visibilidad</span>
+                                <span id="visibilidad-detalle" class="detalle-valor">-</span>
+                            </div>
+                            <div class="detalle-item">
+                                <span class="detalle-label">Temperatura</span>
+                                <span id="temp-detalle" class="detalle-valor">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-box">
+                    <h3>💡 Consejos Útiles</h3>
+                    <ul>
+                        <li>Ingresa el nombre de cualquier ciudad del mundo</li>
+                        <li>Incluye el país si la ciudad es ambigua (ej: "Madrid, España")</li>
+                        <li>Los datos se actualizan en tiempo real desde OpenWeather</li>
+                        <li>La hora se ajusta automáticamente a la zona horaria local</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 APIs Hub - Clima en Tiempo Real</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+</body>
+</html>

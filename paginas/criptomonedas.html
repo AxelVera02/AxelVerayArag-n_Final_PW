@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criptomonedas en Tiempo Real</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">💰 Criptomonedas</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="criptomonedas.html" class="active">Criptomonedas</a></li>
+                <li><a href="paises.html">Países</a></li>
+                <li><a href="rick_morty.html">Rick & Morty</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">💵 Precios de Criptomonedas</h1>
+            <p class="page-description">Consulta precios en tiempo real de criptomonedas usando CoinGecko API</p>
+
+            <div class="api-section cripto-section">
+                <form id="formulario-cripto" class="form-container search-form">
+                    <div class="form-group">
+                        <label for="cripto-select">Selecciona una Criptomoneda:</label>
+                        <select id="cripto-select" class="cripto-select" required>
+                            <option value="">-- Elige una criptomoneda --</option>
+                            <option value="bitcoin">🪙 Bitcoin (BTC)</option>
+                            <option value="ethereum">⟠ Ethereum (ETH)</option>
+                            <option value="cardano">₳ Cardano (ADA)</option>
+                            <option value="solana">◎ Solana (SOL)</option>
+                            <option value="ripple">✕ Ripple (XRP)</option>
+                            <option value="polkadot">● Polkadot (DOT)</option>
+                            <option value="dogecoin">🐕 Dogecoin (DOGE)</option>
+                            <option value="litecoin">Ł Litecoin (LTC)</option>
+                            <option value="chainlink">⬡ Chainlink (LINK)</option>
+                            <option value="uniswap">◜ Uniswap (UNI)</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">
+                            📊 Consultar Precio
+                        </button>
+                    </div>
+                </form>
+
+                <!-- INDICADOR DE CARGA -->
+                <div id="indicador-carga" class="indicador-carga oculto">
+                    <div class="spinner"></div>
+                    <p>Cargando datos de la criptomoneda...</p>
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+
+                <!-- RESULTADOS DE LA CRIPTO -->
+                <div id="resultados-cripto" class="resultados-cripto oculto">
+                    <div class="crypto-result-card">
+                        <div class="crypto-header">
+                            <h2 id="nombre-cripto" class="nombre-cripto"></h2>
+                            <span id="simbolo-cripto" class="simbolo-cripto"></span>
+                        </div>
+
+                        <div class="detalles-cripto">
+                            <div class="detalle-cripto principal">
+                                <span class="etiqueta">Precio USD</span>
+                                <span id="precio-cripto" class="valor-grande">-</span>
+                            </div>
+                            <div class="detalle-cripto">
+                                <span class="etiqueta">Cambio 24h</span>
+                                <span id="cambio24-cripto" class="valor">-</span>
+                            </div>
+                            <div class="detalle-cripto">
+                                <span class="etiqueta">Cambio 7d</span>
+                                <span id="cambio7-cripto" class="valor">-</span>
+                            </div>
+                            <div class="detalle-cripto">
+                                <span class="etiqueta">Market Cap</span>
+                                <span id="marketcap-cripto" class="valor">-</span>
+                            </div>
+                            <div class="detalle-cripto">
+                                <span class="etiqueta">Volumen 24h</span>
+                                <span id="volumen-cripto" class="valor">-</span>
+                            </div>
+                            <div class="detalle-cripto">
+                                <span class="etiqueta">Supply Circulante</span>
+                                <span id="supply-cripto" class="valor">-</span>
+                            </div>
+                        </div>
+
+                        <div class="ultimas-actualizaciones">
+                            <p id="fecha-actualizacion" class="fecha-actualizacion">Última actualización: -</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-ayuda">
+                    <h3>💡 Consejos</h3>
+                    <ul>
+                        <li>Selecciona una criptomoneda del listado desplegable</li>
+                        <li>Los precios se actualizan en tiempo real desde CoinGecko</li>
+                        <li>Puedes ver cambios de precio en 24h y 7 días</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Precios de Criptomonedas - CoinGecko API</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon - PokéAPI</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">⚡ Pokémon Finder</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pokemon.html" class="active">Pokémon</a></li>
+                <li><a href="clima.html">Clima</a></li>
+                <li><a href="rick_morty.html">Rick & Morty</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">🔴 Búsqueda de Pokémon</h1>
+            <p class="page-description">Encuentra información sobre tus Pokémon favoritos usando PokéAPI</p>
+
+            <div class="api-section pokemon-section">
+                <form id="formulario-pokemon" class="form-container search-form">
+                    <div class="form-group">
+                        <label for="pokemon-input">Nombre o ID del Pokémon:</label>
+                        <div class="search-group">
+                            <input 
+                                type="text" 
+                                id="pokemon-input" 
+                                placeholder="Ej: pikachu, 25, charizard..." 
+                                required
+                            >
+                            <button type="submit" class="btn btn-primary">
+                                🔍 Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- INDICADOR DE CARGA -->
+                <div id="indicador-carga" class="indicador-carga oculto">
+                    <div class="spinner"></div>
+                    <p>Cargando datos del Pokémon...</p>
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+
+                <!-- RESULTADOS DEL POKÉMON -->
+                <div id="resultados-pokemon" class="resultados-pokemon oculto">
+                    <div class="pokemon-result-card">
+                        <div class="pokemon-header">
+                            <img id="imagen-pokemon" class="imagen-pokemon" src="" alt="Pokémon">
+                            <h2 id="nombre-pokemon" class="nombre-pokemon"></h2>
+                        </div>
+
+                        <div class="pokemon-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">ID</span>
+                                <span id="id-pokemon" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tipo</span>
+                                <span id="tipo-pokemon" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Peso</span>
+                                <span id="peso-pokemon" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Altura</span>
+                                <span id="altura-pokemon" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Velocidad</span>
+                                <span id="velocidad-pokemon" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ataque</span>
+                                <span id="ataque-pokemon" class="stat-valor">-</span>
+                            </div>
+                        </div>
+
+                        <div class="abilities-section">
+                            <h3>Habilidades</h3>
+                            <div id="habilidades-lista" class="abilities-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-box">
+                    <h3>💡 Consejos Útiles</h3>
+                    <ul>
+                        <li>Busca por nombre: "pikachu", "charizard", "dragonite", etc.</li>
+                        <li>O busca por ID numérico: "1", "25", "6", etc.</li>
+                        <li>Se muestran estadísticas completas y habilidades</li>
+                        <li>La búsqueda no es sensible a mayúsculas/minúsculas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon Pokémon Finder - PokéAPI</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+</body>
+</html>

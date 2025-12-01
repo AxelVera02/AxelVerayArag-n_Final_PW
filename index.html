@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo Final - Página Principal</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mi Sitio Web</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">HTML Básico</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/html_basico.html">Elementos Básicos</a>
+                        <a href="paginas/productos.html">Productos</a>
+                        <a href="paginas/imagenes.html">Imágenes</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Banco</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/banco_tabla.html">Tabla de Datos</a>
+                        <a href="paginas/banco_miembros.html">Miembros</a>
+                    </div>
+                </li>
+                <li><a href="paginas/galeria.html">Galería</a></li>
+                <li><a href="paginas/operaciones.html">Operaciones</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">APIs</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/clima.html">Clima</a>
+                        <a href="paginas/paises.html">Países</a>
+                        <a href="paginas/pokemon.html">Pokémon</a>
+                        <a href="paginas/rick_morty.html">Rick & Morty</a>
+                        <a href="paginas/criptomonedas.html">Criptomonedas</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Formularios</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/matriculacion.html">Matriculación</a>
+                        <a href="paginas/prueba.html">Prueba</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Multimedia</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/multimedia.html">Mapas</a>
+                        <a href="paginas/multimedia2.html">Videos YouTube</a>
+                        <a href="paginas/multimedia3.html">Videos y Audios</a>
+                        <a href="paginas/menu1.html">Menú 1</a>
+                        <a href="paginas/menu2.html">Menú 2</a>
+                        <a href="paginas/menu3.html">Menú 3</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Red Social</a>
+                    <div class="dropdown-content">
+                        <a href="paginas/redsocial.html">Feed</a>
+                        <a href="paginas/comentarios.html">Comentarios</a>
+                        <a href="paginas/noticias.html">Noticias</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="bienvenida" class="welcome-section">
+            <h1>Bienvenido a Mi Sitio Web</h1>
+            <div id="saludoPersonalizado"></div>
+        </section>
+
+        <section class="description-section">
+            <h2>Descripción General del Sitio</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>📄 HTML Básico</h3>
+                    <p>Explora elementos HTML fundamentales, productos y galería de imágenes.</p>
+                </div>
+                <div class="card">
+                    <h3>🏦 Banco</h3>
+                    <p>Sistema bancario con tablas de datos y gestión de miembros.</p>
+                </div>
+                <div class="card">
+                    <h3>🖼️ Galería</h3>
+                    <p>Galería de imágenes interactiva con efectos visuales.</p>
+                </div>
+                <div class="card">
+                    <h3>🔢 Operaciones</h3>
+                    <p>Calculadora y operaciones matemáticas con JavaScript.</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 APIs</h3>
+                    <p>Integración con APIs: Clima, Países, Pokémon, Rick & Morty y Criptomonedas.</p>
+                </div>
+                <div class="card">
+                    <h3>📝 Formularios</h3>
+                    <p>Formularios de matriculación y prueba con validación.</p>
+                </div>
+                <div class="card">
+                    <h3>🎬 Multimedia</h3>
+                    <p>Mapas, videos de YouTube, archivos MP4 y audios con menús personalizados.</p>
+                </div>
+                <div class="card">
+                    <h3>📱 Red Social</h3>
+                    <p>Feed social, comentarios y noticias con sistema de likes.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/bienvenida.js"></script>
+</body>
+</html>

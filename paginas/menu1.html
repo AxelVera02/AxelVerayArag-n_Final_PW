@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Hamburguesa</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        /* MENÚ HAMBURGUESA */
+        .hamburger-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            color: white;
+            cursor: pointer;
+            padding: 10px 15px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .hamburger-title {
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-left: 15px;
+            flex: 1;
+        }
+
+        .side-menu {
+            position: fixed;
+            left: -300px;
+            top: 60px;
+            width: 300px;
+            height: calc(100vh - 60px);
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .side-menu li {
+            margin: 0;
+        }
+
+        .side-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .side-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #ffd700;
+            padding-left: 30px;
+        }
+
+        .main-content {
+            margin-top: 60px;
+            padding-top: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .main-content.shifted {
+            margin-left: 300px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 60px);
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            .main-content.shifted {
+                margin-left: 0;
+            }
+
+            .side-menu {
+                width: 280px;
+                left: -280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MENÚ HAMBURGUESA -->
+    <div class="hamburger-menu">
+        <button class="menu-toggle-btn" id="hamburgerToggle">☰</button>
+        <div class="hamburger-title">🎬 Centro Multimedia</div>
+    </div>
+
+    <!-- MENÚ LATERAL -->
+    <div class="side-menu" id="sideMenu">
+        <ul>
+            <li><a href="../index.html">🏠 Inicio</a></li>
+            <li><a href="menu1.html" style="background: rgba(255, 255, 255, 0.2); border-left-color: #ffd700;">📋 Centro (Menú 1)</a></li>
+            <li><a href="menu2.html">🗺️ Menú Lateral (Menú 2)</a></li>
+            <li><a href="menu3.html">⭐ Menú Circular (Menú 3)</a></li>
+            <li><a href="multimedia.html">🗺️ Mapas Interactivos</a></li>
+            <li><a href="multimedia2.html">🎥 Videos Educativos</a></li>
+            <li><a href="multimedia3.html">🎬 Galería Multimedia</a></li>
+            <li><a href="redsocial.html">📺 Red Social</a></li>
+            <li><a href="comentarios.html">💬 Comentarios</a></li>
+            <li><a href="noticias.html">📰 Noticias</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="operaciones.html">🧮 Operaciones</a></li>
+        </ul>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content" id="mainContent">
+        <div class="container">
+            <section class="page-content">
+                <h1 class="page-title">🎬 Centro de Multimedia</h1>
+                <p class="page-description">Accede a todos nuestros recursos multimedia de un vistazo</p>
+
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3 class="feature-title">Mapas Interactivos</h3>
+                        <p class="feature-desc">Explora localizaciones geográficas en tiempo real</p>
+                        <a href="multimedia.html" class="btn btn-secondary btn-small">Ver Mapas</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📺</div>
+                        <h3 class="feature-title">Videos YouTube</h3>
+                        <p class="feature-desc">Contenido de video de calidad desde YouTube</p>
+                        <a href="multimedia2.html" class="btn btn-secondary btn-small">Ver Videos</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎥</div>
+                        <h3 class="feature-title">Multimedia</h3>
+                        <p class="feature-desc">Videos, audios y contenido multimedia diverso</p>
+                        <a href="multimedia3.html" class="btn btn-secondary btn-small">Explorar</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3 class="feature-title">Galería</h3>
+                        <p class="feature-desc">Colección de imágenes y contenido visual</p>
+                        <a href="galeria.html" class="btn btn-secondary btn-small">Ver Galería</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Red Social</h3>
+                        <p class="feature-desc">Conecta con otros usuarios</p>
+                        <a href="redsocial.html" class="btn btn-secondary btn-small">Ir a Red Social</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h3 class="feature-title">Herramientas</h3>
+                        <p class="feature-desc">Operaciones y herramientas útiles</p>
+                        <a href="operaciones.html" class="btn btn-secondary btn-small">Usar Herramientas</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const hamburgerToggle = document.getElementById('hamburgerToggle');
+        const sideMenu = document.getElementById('sideMenu');
+        const mainContent = document.getElementById('mainContent');
+        const overlay = document.getElementById('overlay');
+
+        hamburgerToggle.addEventListener('click', function() {
+            sideMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            mainContent.classList.toggle('shifted');
+        });
+
+        overlay.addEventListener('click', function() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            mainContent.classList.remove('shifted');
+        });
+
+        // Cerrar menú al hacer click en un link
+        const menuLinks = sideMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                sideMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                mainContent.classList.remove('shifted');
+            });
+        });
+    </script>
+</body>
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon Multimedia Hub - Centro de Contenido Digital</p>
+    </footer>
+
+</body>
+</html>

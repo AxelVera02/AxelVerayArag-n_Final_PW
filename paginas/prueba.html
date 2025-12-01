@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Informática</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <button class="btn-volver" onclick="window.location.href='../index.html'">
+            ← Volver al Inicio
+        </button>
+
+        <div class="form-container form-examen">
+            <h1 class="form-titulo">EXAMEN DE INFORMÁTICA</h1>
+            
+            <form id="formExamen">
+                <!-- Pregunta 1 -->
+                <div class="form-group pregunta">
+                    <label class="label-pregunta">1. ¿Cuál es el lenguaje de programación más usado?</label>
+                    <div class="radio-group-vertical">
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta1" value="Python" required>
+                            A. Python
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta1" value="Java">
+                            B. Java
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta1" value="C++">
+                            C. C++
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta1" value="Ruby">
+                            D. Ruby
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="form-group pregunta">
+                    <label class="label-pregunta">2. ¿El hardware es la parte física de un computador?</label>
+                    <div class="radio-group-vertical">
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta2" value="Verdadero" required>
+                            Verdadero
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta2" value="Falso">
+                            Falso
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="form-group pregunta">
+                    <label class="label-pregunta">3. ¿Qué es HTML?</label>
+                    <input type="text" id="pregunta3" name="pregunta3" placeholder="Respuesta corta" required>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="form-group pregunta">
+                    <label class="label-pregunta">4. ¿Qué significa CPU?</label>
+                    <div class="radio-group-vertical">
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta4" value="Central Process Unit" required>
+                            Central Process Unit
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta4" value="Control Program Unit">
+                            Control Program Unit
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta4" value="Computer Processing Unit">
+                            Computer Processing Unit
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta4" value="Central Processing Unit">
+                            Central Processing Unit
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="form-group pregunta">
+                    <label class="label-pregunta">5. ¿El sistema operativo es un software?</label>
+                    <div class="radio-group-vertical">
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta5" value="Verdadero" required>
+                            Verdadero
+                        </label>
+                        <label class="radio-label-simple">
+                            <input type="radio" name="pregunta5" value="Falso">
+                            Falso
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit btn-enviar-examen" id="btnEnviarExamen">
+                        <span id="textoBotonExamen">ENVIAR</span>
+                        <span id="spinnerExamen" style="display: none;">Enviando...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="mensaje-resultado-examen" class="mensaje-resultado"></div>
+        </div>
+    </div>
+
+    <script src="../js/formulario_prueba.js"></script>
+</body>
+</html>

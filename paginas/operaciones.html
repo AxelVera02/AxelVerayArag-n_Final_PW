@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Operaciones</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mi Sitio Web</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="operaciones.html">Operaciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">🧮 Calculadora de Operaciones</h1>
+            <p class="page-description">Realiza operaciones matemáticas básicas de forma rápida y sencilla</p>
+            
+            <div class="calculadora-container">
+                <div class="calculadora">
+                    <form onsubmit="event.preventDefault(); calcular();" class="calculator-form">
+                        <div class="form-group">
+                            <label for="num1">Primer Número:</label>
+                            <input type="number" id="num1" step="any" required placeholder="Ingresa un número">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operacion">Operación:</label>
+                            <select id="operacion" required>
+                                <option value="">Selecciona una operación</option>
+                                <option value="suma">Suma (+)</option>
+                                <option value="resta">Resta (-)</option>
+                                <option value="multiplicacion">Multiplicación (×)</option>
+                                <option value="division">División (÷)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="num2">Segundo Número:</label>
+                            <input type="number" id="num2" step="any" required placeholder="Ingresa un número">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-primary">Calcular</button>
+                            <button type="button" class="btn btn-secondary" onclick="limpiar()">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <div id="resultado" class="resultado-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon. Todos los derechos reservados.</p>
+    </footer>
+    <script src="../js/calculos.js"></script>
+</body>
+</html>

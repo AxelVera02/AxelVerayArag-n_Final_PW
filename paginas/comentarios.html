@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentarios - SocialHub</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">SocialHub</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="redsocial.html">Multimedia</a></li>
+                <li><a href="comentarios.html" class="active">Comentarios</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">💬 Comentarios de la Comunidad</h1>
+            <p class="page-description">Léé los comentarios de otros usuarios y comparte tu opinión</p>
+
+            <div class="comments-feed">
+                <!-- Comentario 1 -->
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div class="avatar avatar-purple">JD</div>
+                        <div class="comment-info">
+                            <h3 class="comment-author">Juan Díaz</h3>
+                            <p class="comment-time">hace 2 horas</p>
+                        </div>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-text">¡Excelente proyecto! Me encanta cómo está estructurado el código y la interfaz es muy intuitiva. Definitivamente voy a usar esto como referencia para mis futuros proyectos.</p>
+                        <div class="comment-actions">
+                            <button class="like-btn" data-item="comment1" data-count="87">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">87</span>
+                            </button>
+                            <span class="reply-btn">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentario 2 -->
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div class="avatar avatar-blue">MR</div>
+                        <div class="comment-info">
+                            <h3 class="comment-author">María Rodríguez</h3>
+                            <p class="comment-time">hace 5 horas</p>
+                        </div>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-text">Me parece fascinante cómo la tecnología está revolucionando la forma en que nos comunicamos. Las redes sociales han cambiado completamente nuestra manera de interactuar.</p>
+                        <div class="comment-actions">
+                            <button class="like-btn" data-item="comment2" data-count="143">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">143</span>
+                            </button>
+                            <span class="reply-btn">Responder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentario 3 -->
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div class="avatar avatar-green">CG</div>
+                        <div class="comment-info">
+                            <h3 class="comment-author">Carlos Gómez</h3>
+                            <p class="comment-time">hace 1 día</p>
+                        </div>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-text">¿Alguien más está aprendiendo desarrollo web? Me encantaría conectar con otros desarrolladores y compartir experiencias. Estoy trabajando en varios proyectos interesantes.</p>
+                        <div class="comment-actions">
+                            <button class="like-btn" data-item="comment3" data-count="256">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">256</span>
+                            </button>
+                            <span class="reply-btn">Responder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Nuevo Comentario -->
+            <div class="comment-section">
+                <h2 class="comment-section-title">✍️ Comparte tu Opinión</h2>
+                
+                <form class="comment-form" data-post-id="comentarios-page">
+                    <div class="form-group">
+                        <label for="comment-name">Tu Nombre:</label>
+                        <input type="text" id="comment-name" class="form-input comment-name" placeholder="Escribe tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment-text">Tu Comentario:</label>
+                        <textarea id="comment-text" class="form-textarea comment-text" placeholder="Comparte tu opinión sobre cualquier tema..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Publicar Comentario</button>
+                </form>
+                
+                <div class="comments-list" id="comments-comentarios-page"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon SocialHub - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+    <script>
+        // Sistema de "Me Gusta" para comentarios
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const likeCount = this.querySelector('.like-count');
+                let count = parseInt(likeCount.textContent);
+                
+                // Alternar estado de "like"
+                if (this.classList.contains('liked')) {
+                    this.classList.remove('liked');
+                    count--;
+                } else {
+                    this.classList.add('liked');
+                    count++;
+                    // Efecto visual de animación
+                    this.classList.add('animate-like');
+                    setTimeout(() => this.classList.remove('animate-like'), 600);
+                }
+                
+                likeCount.textContent = count;
+                
+                // Guardar en localStorage
+                const itemId = this.getAttribute('data-item');
+                localStorage.setItem(`like_${itemId}`, JSON.stringify({
+                    liked: this.classList.contains('liked'),
+                    count: count
+                }));
+            });
+            
+            // Restaurar estado de localStorage
+            const itemId = btn.getAttribute('data-item');
+            const savedLike = localStorage.getItem(`like_${itemId}`);
+            if (savedLike) {
+                const data = JSON.parse(savedLike);
+                if (data.liked) {
+                    btn.classList.add('liked');
+                }
+                btn.querySelector('.like-count').textContent = data.count;
+            }
+        });
+
+        // Sistema de Nuevo Comentario
+        const commentForm = document.querySelector('.comment-form');
+        if (commentForm) {
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nameInput = this.querySelector('.comment-name');
+                const textInput = this.querySelector('.comment-text');
+                const commentsList = document.querySelector('.comments-list');
+                
+                if (nameInput.value.trim() && textInput.value.trim()) {
+                    // Crear nuevo comentario
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment-card';
+                    newComment.innerHTML = `
+                        <div class="comment-header">
+                            <div class="avatar avatar-green">${nameInput.value.charAt(0).toUpperCase()}</div>
+                            <div class="comment-info">
+                                <h3 class="comment-author">${nameInput.value}</h3>
+                                <p class="comment-time">justo ahora</p>
+                            </div>
+                        </div>
+                        <div class="comment-content">
+                            <p class="comment-text">${textInput.value}</p>
+                            <div class="comment-actions">
+                                <button class="like-btn" data-item="new-comment-${Date.now()}">
+                                    <span class="heart-icon">♥</span>
+                                    <span class="like-count">0</span>
+                                </button>
+                                <span class="reply-btn">Responder</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    commentsList.insertBefore(newComment, commentsList.firstChild);
+                    
+                    // Agregar evento de like al nuevo comentario
+                    const newLikeBtn = newComment.querySelector('.like-btn');
+                    newLikeBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const likeCount = this.querySelector('.like-count');
+                        let count = parseInt(likeCount.textContent);
+                        
+                        if (this.classList.contains('liked')) {
+                            this.classList.remove('liked');
+                            count--;
+                        } else {
+                            this.classList.add('liked');
+                            count++;
+                            this.classList.add('animate-like');
+                            setTimeout(() => this.classList.remove('animate-like'), 600);
+                        }
+                        
+                        likeCount.textContent = count;
+                        const itemId = this.getAttribute('data-item');
+                        localStorage.setItem(`like_${itemId}`, JSON.stringify({
+                            liked: this.classList.contains('liked'),
+                            count: count
+                        }));
+                    });
+                    
+                    // Limpiar formulario
+                    this.reset();
+                    nameInput.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

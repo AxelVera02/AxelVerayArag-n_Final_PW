@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - SocialHub</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">SocialHub</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="redsocial.html">Multimedia</a></li>
+                <li><a href="comentarios.html">Comentarios</a></li>
+                <li><a href="noticias.html" class="active">Noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">📰 Últimas Noticias</h1>
+            <p class="page-description">Mantente actualizado con las últimas novedades tecnológicas y educativas</p>
+
+            <div class="news-feed">
+                <!-- Noticia 1 -->
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="news-content">
+                        <span class="news-category category-tech">🚀 TECNOLOGÍA</span>
+                        <h3 class="news-title">Inteligencia Artificial: El Futuro de la Programación</h3>
+                        <p class="news-description">Las herramientas de IA están transformando la manera en que los desarrolladores escriben código. Descubre cómo estas tecnologías están mejorando la productividad y creatividad.</p>
+                        <div class="news-footer">
+                            <span class="news-time">Publicado hace 3 horas</span>
+                            <button class="like-btn" data-item="news1" data-count="1245">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">1245</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Noticia 2 -->
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);"></div>
+                    <div class="news-content">
+                        <span class="news-category category-education">📚 EDUCACIÓN</span>
+                        <h3 class="news-title">Nuevas Plataformas de Aprendizaje Online</h3>
+                        <p class="news-description">El aprendizaje en línea continúa creciendo con plataformas innovadoras que ofrecen cursos interactivos y certificaciones reconocidas mundialmente.</p>
+                        <div class="news-footer">
+                            <span class="news-time">Publicado hace 1 día</span>
+                            <button class="like-btn" data-item="news2" data-count="892">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">892</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Noticia 3 -->
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></div>
+                    <div class="news-content">
+                        <span class="news-category category-innovation">💡 INNOVACIÓN</span>
+                        <h3 class="news-title">Desarrollo Web: Tendencias para 2025</h3>
+                        <p class="news-description">Frameworks modernos, diseño responsivo avanzado y nuevas técnicas de optimización marcan el camino del desarrollo web para el próximo año.</p>
+                        <div class="news-footer">
+                            <span class="news-time">Publicado hace 2 días</span>
+                            <button class="like-btn" data-item="news3" data-count="1567">
+                                <span class="heart-icon">♥</span>
+                                <span class="like-count">1567</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Axel Vera y Aragon SocialHub - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+    <script>
+        // Sistema de "Me Gusta" para noticias
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const likeCount = this.querySelector('.like-count');
+                let count = parseInt(likeCount.textContent);
+                
+                // Alternar estado de "like"
+                if (this.classList.contains('liked')) {
+                    this.classList.remove('liked');
+                    count--;
+                } else {
+                    this.classList.add('liked');
+                    count++;
+                    // Efecto visual
+                    this.classList.add('animate-like');
+                    setTimeout(() => this.classList.remove('animate-like'), 600);
+                }
+                
+                likeCount.textContent = count;
+                
+                // Guardar en localStorage
+                const itemId = this.getAttribute('data-item');
+                localStorage.setItem(`like_${itemId}`, JSON.stringify({
+                    liked: this.classList.contains('liked'),
+                    count: count
+                }));
+            });
+            
+            // Restaurar estado de localStorage
+            const itemId = btn.getAttribute('data-item');
+            const savedLike = localStorage.getItem(`like_${itemId}`);
+            if (savedLike) {
+                const data = JSON.parse(savedLike);
+                if (data.liked) {
+                    btn.classList.add('liked');
+                }
+                btn.querySelector('.like-count').textContent = data.count;
+            }
+        });
+
+        // Sistema de Nuevo Comentario
+        const commentForm = document.querySelector('.comment-form');
+        if (commentForm) {
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nameInput = this.querySelector('.comment-name');
+                const textInput = this.querySelector('.comment-text');
+                const commentsList = document.querySelector('.comments-list');
+                
+                if (nameInput.value.trim() && textInput.value.trim()) {
+                    // Crear nuevo comentario
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment-card';
+                    const colors = ['avatar-purple', 'avatar-blue', 'avatar-green'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    newComment.innerHTML = `
+                        <div class="comment-header">
+                            <div class="avatar ${randomColor}">${nameInput.value.charAt(0).toUpperCase()}</div>
+                            <div class="comment-info">
+                                <h3 class="comment-author">${nameInput.value}</h3>
+                                <p class="comment-time">justo ahora</p>
+                            </div>
+                        </div>
+                        <div class="comment-content">
+                            <p class="comment-text">${textInput.value}</p>
+                            <div class="comment-actions">
+                                <button class="like-btn" data-item="new-comment-${Date.now()}">
+                                    <span class="heart-icon">♥</span>
+                                    <span class="like-count">0</span>
+                                </button>
+                                <span class="reply-btn">Responder</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    commentsList.insertBefore(newComment, commentsList.firstChild);
+                    
+                    // Agregar evento de like
+                    const newLikeBtn = newComment.querySelector('.like-btn');
+                    newLikeBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const likeCount = this.querySelector('.like-count');
+                        let count = parseInt(likeCount.textContent);
+                        
+                        if (this.classList.contains('liked')) {
+                            this.classList.remove('liked');
+                            count--;
+                        } else {
+                            this.classList.add('liked');
+                            count++;
+                            this.classList.add('animate-like');
+                            setTimeout(() => this.classList.remove('animate-like'), 600);
+                        }
+                        
+                        likeCount.textContent = count;
+                        const itemId = this.getAttribute('data-item');
+                        localStorage.setItem(`like_${itemId}`, JSON.stringify({
+                            liked: this.classList.contains('liked'),
+                            count: count
+                        }));
+                    });
+                    
+                    // Limpiar formulario
+                    this.reset();
+                    nameInput.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

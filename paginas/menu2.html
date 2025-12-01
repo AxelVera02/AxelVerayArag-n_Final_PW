@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Lateral Expandible</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        /* MENÚ LATERAL EXPANDIBLE */
+        body {
+            margin: 0;
+            display: flex;
+        }
+
+        .vertical-menu {
+            width: 80px;
+            height: 100vh;
+            background: linear-gradient(180deg, #11998e 0%, #38ef7d 100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .vertical-menu:hover {
+            width: 250px;
+        }
+
+        .menu-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .menu-items {
+            list-style: none;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 1.1em;
+        }
+
+        .menu-item a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            padding-left: 30px;
+            transform: scale(1.05);
+        }
+
+        .menu-icon {
+            font-size: 1.5em;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 80px;
+            width: calc(100% - 80px);
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .vertical-menu:hover ~ .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+        }
+
+        @media (max-width: 768px) {
+            .vertical-menu {
+                width: 70px;
+            }
+
+            .vertical-menu:hover {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+            }
+
+            .vertical-menu:hover ~ .main-content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+            }
+
+            .menu-header {
+                font-size: 1.2em;
+                padding: 15px;
+            }
+
+            .menu-item a {
+                padding: 12px 15px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MENÚ LATERAL EXPANDIBLE -->
+    <nav class="vertical-menu">
+        <div class="menu-header">🗺️</div>
+        <ul class="menu-items">
+            <li class="menu-item"><a href="../index.html"><span class="menu-icon">🏠</span> Inicio</a></li>
+            <li class="menu-item"><a href="menu1.html"><span class="menu-icon">📋</span> Hamburguesa</a></li>
+            <li class="menu-item"><a href="menu2.html" style="background: rgba(255, 255, 255, 0.2);"><span class="menu-icon">🗺️</span> Lateral (Menú 2)</a></li>
+            <li class="menu-item"><a href="menu3.html"><span class="menu-icon">⭐</span> Circular</a></li>
+            <li class="menu-item"><a href="multimedia.html"><span class="menu-icon">🗺️</span> Mapas</a></li>
+            <li class="menu-item"><a href="multimedia2.html"><span class="menu-icon">🎥</span> Videos</a></li>
+            <li class="menu-item"><a href="multimedia3.html"><span class="menu-icon">🎬</span> Audios</a></li>
+            <li class="menu-item"><a href="galeria.html"><span class="menu-icon">🖼️</span> Galería</a></li>
+            <li class="menu-item"><a href="redsocial.html"><span class="menu-icon">📱</span> Social</a></li>
+            <li class="menu-item"><a href="comentarios.html"><span class="menu-icon">💬</span> Comentarios</a></li>
+            <li class="menu-item"><a href="noticias.html"><span class="menu-icon">📰</span> Noticias</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        <div class="container">
+            <section class="page-content">
+                <h1 class="page-title">🗺️ Menú Lateral Expandible</h1>
+                <p class="page-description">Pasa el mouse sobre el menú lateral para expandirlo y acceder a todas las opciones</p>
+
+                <div class="multimedia-options">
+                    <div class="option-card">
+                        <div class="option-icon">📹</div>
+                        <h3 class="option-title">Videos Educativos</h3>
+                        <p class="option-desc">Contenido educativo en video sobre desarrollo web, programación y más.</p>
+                        <div class="option-stats">
+                            <span class="stat">📊 50+ Videos</span>
+                            <span class="stat">⏱️ 200+ Horas</span>
+                        </div>
+                        <a href="multimedia2.html" class="btn btn-primary btn-small">Explorar Videos</a>
+                    </div>
+
+                    <div class="option-card">
+                        <div class="option-icon">🎵</div>
+                        <h3 class="option-title">Podcast & Audio</h3>
+                        <p class="option-desc">Episodios de podcast sobre tecnología, desarrollo y tendencias digitales.</p>
+                        <div class="option-stats">
+                            <span class="stat">🎙️ 30+ Episodios</span>
+                            <span class="stat">⏱️ 100+ Horas</span>
+                        </div>
+                        <a href="multimedia3.html" class="btn btn-primary btn-small">Escuchar</a>
+                    </div>
+
+                    <div class="option-card">
+                        <div class="option-icon">🗺️</div>
+                        <h3 class="option-title">Mapas Interactivos</h3>
+                        <p class="option-desc">Mapas geográficos interactivos para explorar el mundo.</p>
+                        <div class="option-stats">
+                            <span class="stat">🌍 195 Países</span>
+                            <span class="stat">📍 Múltiples Capas</span>
+                        </div>
+                        <a href="multimedia.html" class="btn btn-primary btn-small">Ver Mapas</a>
+                    </div>
+
+                    <div class="option-card">
+                        <div class="option-icon">🎨</div>
+                        <h3 class="option-title">Galería Multimedia</h3>
+                        <p class="option-desc">Colección de imágenes, videos y contenido visual de alta calidad.</p>
+                        <div class="option-stats">
+                            <span class="stat">📸 1000+ Imágenes</span>
+                            <span class="stat">🎬 100+ Videos</span>
+                        </div>
+                        <a href="galeria.html" class="btn btn-primary btn-small">Ver Galería</a>
+                    </div>
+
+                    <div class="option-card">
+                        <div class="option-icon">💻</div>
+                        <h3 class="option-title">Tutoriales Interactivos</h3>
+                        <p class="option-desc">Aprende con ejemplos prácticos y ejercicios interactivos paso a paso.</p>
+                        <div class="option-stats">
+                            <span class="stat">📚 40+ Tutoriales</span>
+                            <span class="stat">✅ Ejercicios Prácticos</span>
+                        </div>
+                        <a href="#" class="btn btn-primary btn-small">Empezar</a>
+                    </div>
+
+                    <div class="option-card">
+                        <div class="option-icon">🎓</div>
+                        <h3 class="option-title">Cursos en Línea</h3>
+                        <p class="option-desc">Cursos completos con certificación en programación y desarrollo web.</p>
+                        <div class="option-stats">
+                            <span class="stat">🏆 10+ Cursos</span>
+                            <span class="stat">📜 Certificados</span>
+                        </div>
+                        <a href="matriculacion.html" class="btn btn-primary btn-small">Inscribirse</a>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 40px;">
+                    <h3>💡 Consejos</h3>
+                    <ul>
+                        <li>Haz hover sobre el menú lateral para expandirlo</li>
+                        <li>El menú se expande suavemente con transición elegante</li>
+                        <li>Diseño responsive: se adapta a dispositivos móviles</li>
+                        <li>Acceso rápido a todas las secciones principales</li>
+                        <li>Mantiene el menú siempre visible sin obstaculizar contenido</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Axel Vera y Aragon Menú Lateral - Navegación Expandible Elegante</p>
+        </footer>
+    </main>
+</body>

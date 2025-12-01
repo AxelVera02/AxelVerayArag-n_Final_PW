@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Países</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🌎 Países del Mundo</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="paises.html" class="active">Países</a></li>
+                <li><a href="criptomonedas.html">Criptomonedas</a></li>
+                <li><a href="rick_morty.html">Rick & Morty</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">🗺️ Información de Países</h1>
+            <p class="page-description">Busca y descubre información detallada sobre países del mundo</p>
+
+            <div class="api-section paises-section">
+                <form id="formulario-paises" class="form-container search-form">
+                    <div class="form-group">
+                        <label for="pais-input">Nombre del País:</label>
+                        <div class="search-group">
+                            <input 
+                                type="text" 
+                                id="pais-input" 
+                                placeholder="Ej: España, Italia, Japón..." 
+                                required
+                            >
+                            <button type="submit" class="btn btn-primary">
+                                🔍 Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- INDICADOR DE CARGA -->
+                <div id="indicador-carga" class="indicador-carga oculto">
+                    <div class="spinner"></div>
+                    <p>Cargando información del país...</p>
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+
+                <!-- RESULTADOS DEL PAÍS -->
+                <div id="resultados-pais" class="resultados-pais oculto">
+                    <div class="country-result-card">
+                        <div class="country-header">
+                            <div class="flag-container">
+                                <img id="bandera-pais" class="bandera-pais" src="" alt="Bandera">
+                            </div>
+                            <h2 id="nombre-pais" class="nombre-pais"></h2>
+                        </div>
+
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Capital</span>
+                                <span id="capital-pais" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Población</span>
+                                <span id="poblacion-pais" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Área</span>
+                                <span id="area-pais" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Región</span>
+                                <span id="region-pais" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Código</span>
+                                <span id="codigo-pais" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Idiomas</span>
+                                <span id="idiomas-pais" class="stat-valor">-</span>
+                            </div>
+                        </div>
+
+                        <div class="country-info">
+                            <div class="info-group">
+                                <h3>Moneda</h3>
+                                <p id="moneda-pais">-</p>
+                            </div>
+                            <div class="info-group">
+                                <h3>Zona Horaria</h3>
+                                <p id="zonas-pais">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-box">
+                    <h3>💡 Consejos Útiles</h3>
+                    <ul>
+                        <li>Busca por nombre oficial del país: "España", "Reino Unido", "Estados Unidos"</li>
+                        <li>Puedes usar nombres en español o inglés</li>
+                        <li>Se muestran datos completos: capital, población, área, idiomas y moneda</li>
+                        <li>La búsqueda no es sensible a mayúsculas/minúsculas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Información de Países - REST Countries API</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+</body>

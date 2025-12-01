@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cooperativa - Tabla de Miembros</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body class="banco-page">
+  <header>
+    <nav class="navbar">
+      <div class="logo">🏦 Mi Cooperativa</div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Banco</a>
+          <div class="dropdown-content">
+            <a href="banco_tabla.html">Tabla de Datos</a>
+            <a href="banco_miembros.html">Miembros</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-content">
+      <h1 class="page-title">🏢 Miembros de la Cooperativa</h1>
+      <p class="page-description">Conoce a los miembros de nuestra organización</p>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Cargo</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>María</td>
+              <td>Cardenas</td>
+              <td><span class="badge badge-primary">Presidenta</span></td>
+              <td><button class="btn-small btn-info">Ver</button></td>
+            </tr>
+            <tr>
+              <td>César</td>
+              <td>Villasboa</td>
+              <td><span class="badge badge-secondary">Tesorero</span></td>
+              <td><button class="btn-small btn-info">Ver</button></td>
+            </tr>
+            <tr>
+              <td>Axel</td>
+              <td>Vera y Aragón</td>
+              <td><span class="badge badge-success">Secretario</span></td>
+              <td><button class="btn-small btn-info">Ver</button></td>
+            </tr>
+            <tr>
+              <td>Lucía</td>
+              <td>Gomez</td>
+              <td><span class="badge badge-warning">Asesora</span></td>
+              <td><button class="btn-small btn-info">Ver</button></td>
+            </tr>
+            <tr>
+              <td>Pedro</td>
+              <td>Chaparro</td>
+              <td><span class="badge badge-info">Vocal</span></td>
+              <td><button class="btn-small btn-info">Ver</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-buttons">
+        <a href="../index.html" class="btn btn-secondary">← Volver al Inicio</a>
+        <a href="banco_miembros.html" class="btn btn-primary">Conocer a los Miembros →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Desarrollado por Axel Vera y Aragón</p>
+    </footer>
+</body>
+</html>

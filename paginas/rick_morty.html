@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick & Morty - Personajes</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🟢 Rick & Morty</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="rick_morty.html" class="active">Personajes</a></li>
+                <li><a href="criptomonedas.html">Criptomonedas</a></li>
+                <li><a href="pokemon.html">Pokémon</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-content">
+            <h1 class="page-title">👽 Personajes de Rick & Morty</h1>
+            <p class="page-description">Busca y descubre información sobre los personajes de la serie</p>
+
+            <div class="api-section rick-section">
+                <form id="formulario-rick" class="form-container search-form">
+                    <div class="form-group">
+                        <label for="rick-input">ID del Personaje (1-826):</label>
+                        <div class="search-group">
+                            <input 
+                                type="text" 
+                                id="rick-input" 
+                                placeholder="Ej: 1 (Rick), 2 (Morty), 3 (Summer)..." 
+                                required
+                            >
+                            <button type="submit" class="btn btn-primary">
+                                🔍 Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- INDICADOR DE CARGA -->
+                <div id="indicador-carga" class="indicador-carga oculto">
+                    <div class="spinner"></div>
+                    <p>Cargando datos del personaje...</p>
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+
+                <!-- RESULTADOS DEL PERSONAJE -->
+                <div id="resultados-rick" class="resultados-rick oculto">
+                    <div class="character-result-card">
+                        <div class="character-header">
+                            <img id="imagen-rick" class="imagen-rick" src="" alt="Personaje">
+                            <h2 id="nombre-rick" class="nombre-rick"></h2>
+                        </div>
+
+                        <div class="character-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Estado</span>
+                                <span id="estado-rick" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Especie</span>
+                                <span id="especie-rick" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Género</span>
+                                <span id="genero-rick" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Origen</span>
+                                <span id="origen-rick" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ubicación</span>
+                                <span id="ubicacion-rick" class="stat-valor">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Apariciones</span>
+                                <span id="apariciones-rick" class="stat-valor">-</span>
+                            </div>
+                        </div>
+
+                        <div class="character-info">
+                            <div class="info-group">
+                                <h3>Tipo</h3>
+                                <p id="tipo-rick">-</p>
+                            </div>
+                            <div class="info-group">
+                                <h3>URL</h3>
+                                <p id="url-rick">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-box">
+                    <h3>💡 Consejos Útiles</h3>
+                    <ul>
+                        <li>Ingresa un número entre 1 y 826 para buscar un personaje</li>
+                        <li>ID 1 = Rick Sanchez, ID 2 = Morty Smith, ID 3 = Summer Smith</li>
+                        <li>Se muestran datos: estado vital, especie, género, origen y ubicación</li>
+                        <li>También puedes ver en cuántos episodios aparece el personaje</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Rick & Morty - Personajes</p>
+    </footer>
+
+    <script src="../js/apis.js"></script>
+</body>
+</html>
+                                <span class="etiqueta">ID</span>
+                                <span id="id-rick" class="valor">-</span>
+                            </div>
+                            <div class="detalle-rick">
+                                <span class="etiqueta">Estado</span>
+                                <span id="estado-rick" class="valor">-</span>
+                            </div>
+                            <div class="detalle-rick">
+                                <span class="etiqueta">Especie</span>
+                                <span id="especie-rick" class="valor">-</span>
+                            </div>
+                            <div class="detalle-rick">
+                                <span class="etiqueta">Género</span>
+                                <span id="genero-rick" class="valor">-</span>
+                            </div>
+                            <div class="detalle-rick">
+                                <span class="etiqueta">Origen</span>
+                                <span id="origen-rick" class="valor">-</span>
+                            </div>
+                            <div class="detalle-rick">
+                                <span class="etiqueta">Ubicación</span>
+                                <span id="ubicacion-rick" class="valor">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN DE AYUDA -->
+                <div class="info-ayuda">
+                    <h3>💡 Consejos</h3>
+                    <ul>
+                        <li>Busca por ID numérico del personaje (1-826)</li>
+                        <li>Personajes principales: Rick (1), Morty (2), Summer (3)</li>
+                        <li>Obtén información completa de cada personaje</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Explorador de APIs | Axel Vera y Aragón | Powered by Rick & Morty API</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="../js/apis.js"></script>
+</body>
+</html>
